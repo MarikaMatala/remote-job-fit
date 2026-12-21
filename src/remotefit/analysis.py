@@ -108,6 +108,96 @@ def is_worldwide_remote(job, reject_restrictions=None):
     )
 
 
+# SECTION: conservative country eligibility for people applying from Finland.
+_FINLAND_RE = re.compile(r"(?<!\\w)(?:finland|suomi)(?!\\w)", re.IGNORECASE)
+_EUROPE_RE = re.compile(r"(?<!\\w)(?:eu|european union|eea|europe)(?!\\w)", re.IGNORECASE)
+_REMOTE_GENERIC_RE = re.compile(r"(?<!\\w)(?:remote|etätyö|etänä)(?!\\w)", re.IGNORECASE)
+_NON_FINLAND_ONLY_PATTERNS = (
+    r"\\b(?:us|u\\.s\\.|usa|united states|uk|u\\.k\\.|united kingdom|canada|australia|india|singapore|new zealand) only\\b",
+    r"\\b(?:only applicants|only candidates) (?:located|based|residing) in (?!finland|suomi|the eu|eu\\b|europe|eea\\b)[a-z][a-z /-]{1,35}",
+    r"\\b(?:must be based|must reside|must live|must be located) in (?!finland|suomi|the eu|eu\\b|europe|eea\\b)[a-z][a-z /-]{1,35}",
+    r"\\b(?:authorized|authorised) to work in (?:the )?(?:us|u\\.s\\.|usa|united states|uk|u\\.k\\.|united kingdom|canada|australia|india)\\b",
+)
+
+
+def classify_finland_remote_eligibility(job):
+    """Classify remote-location evidence for an applicant based in Finland.
+
+    This is deliberately conservative. EU/EEA and Europe-wide listings are
+    surfaced for manual verification, not treated as guaranteed eligibility.
+    Generic 'remote' without a country/region remains unknown.
+    """
+    structured_fields = (
+        "location", "candidate_required_location", "eligible_locations",
+        "eligible_countries", "work_location", "remote_scope", "workplace_type",
+    )
+    structured = " ".join(
+        str(job.get(key, "")) for key in structured_fields
+        if job.get(key) is not None
+    )
+    description = " ".join(str(job.get(key, "")) for key in (
+        "description", "requirements", "qualifications"
+    ))
+    all_text = " ".join((structured, description)).casefold()
+
+    if any(re.search(pattern, all_text, re.IGNORECASE) for pattern in _NON_FINLAND_ONLY_PATTERNS):
+        status = "restricted"
+        fi = "Ilmoituksessa on Suomeen sopimaton maantieteellinen rajoitus."
+        en = "The advert contains a geographic restriction that excludes Finland."
+        verify = True
+    elif _FINLAND_RE.search(structured) or re.search(
+        r"\\b(?:remote from|work from|based in|located in|eligible to work from) finland\\b|\\b(?:etätyö|etänä) suomesta\\b",
+        description, re.IGNORECASE,
+    ):
+        status = "finland"
+        fi = "Ilmoituksen sijaintitiedoissa mainitaan Suomi."
+        en = "Finland is explicitly mentioned in the listing's location information."
+        verify = True
+    elif any(
+        re.search(r"(?<!\\w)" + re.escape(marker) + r"(?!\\w)", structured, re.IGNORECASE)
+        for marker in WORLDWIDE_MARKERS
+        if marker not in {"any location", "open to any location"}
+    ):
+        status = "worldwide"
+        fi = "Ilmoitus ilmoittaa työn maailmanlaajuisesti etänä tehtäväksi."
+        en = "The listing explicitly describes the role as worldwide remote."
+        verify = True
+    elif _EUROPE_RE.search(structured) or re.search(
+        r"\\b(?:remote from|work from|based in|eligible to work from) (?:the )?(?:eu|europe|eea)\\b",
+        description, re.IGNORECASE,
+    ):
+        status = "eu_eea_check"
+        fi = "Ilmoitus mainitsee EU-/ETA- tai Eurooppa-alueen; Suomen kelpoisuus pitää varmistaa."
+        en = "The advert mentions the EU/EEA or Europe; verify that Finland is an eligible country."
+        verify = True
+    elif _REMOTE_GENERIC_RE.search(structured) or _REMOTE_GENERIC_RE.search(description):
+        status = "unknown"
+        fi = "Etätyö mainitaan, mutta sallittuja maita ei ilmoiteta."
+        en = "Remote work is mentioned, but eligible countries are not specified."
+        verify = True
+    else:
+        status = "unknown"
+        fi = "Ilmoituksesta ei löytynyt riittävää sijaintitietoa."
+        en = "The advert does not provide enough location information."
+        verify = True
+
+    return {
+        "status": status,
+        "message_fi": fi,
+        "message_en": en,
+        "verification_required": verify,
+    }
+
+
+def is_finland_remote_candidate(job, include_eu_eea=True):
+    """Keep Finland-explicit, worldwide and optionally EU/EEA roles for review."""
+    status = classify_finland_remote_eligibility(job)["status"]
+    allowed = {"finland", "worldwide"}
+    if include_eu_eea:
+        allowed.add("eu_eea_check")
+    return status in allowed
+
+
 # Normalizes text for searching so that letter case and punctuation do not prevent keyword matching.
 # FUNCTION SECTION END: is_worldwide_remote. The next section starts at the next function or class.
 # SECTION 4 START: text cleanup and keyword matching helpers.
