@@ -26,6 +26,12 @@ type Job = {
   analysis: {
     matched_skills?: Array<{ skill: string; keywords: string[] }>;
     missing_skills?: string[];
+    remote_eligibility?: {
+      status?: string;
+      message_en?: string;
+      message_fi?: string;
+      verification_required?: boolean;
+    };
   };
 };
 
@@ -73,6 +79,17 @@ function renderJobs(jobs: Job[]): void {
     const matched = (job.analysis?.matched_skills ?? [])
       .map((item) => escapeHtml(item.skill)).join(", ");
     const score = job.score === null ? "N/A" : `${Number(job.score).toFixed(1)}/10`;
+    const eligibility = job.analysis?.remote_eligibility;
+    const eligibilityLabels: Record<string, string> = {
+      finland: "Finland explicitly listed",
+      worldwide: "Worldwide remote",
+      eu_eea_check: "EU/EEA — verify Finland",
+      restricted: "Location restriction detected",
+      unknown: "Country eligibility unknown"
+    };
+    const eligibilityStatus = eligibility?.status ?? "unknown";
+    const eligibilityLabel = eligibilityLabels[eligibilityStatus] ?? eligibilityLabels.unknown;
+    const eligibilityMessage = eligibility?.message_en ?? "Check the employer's country and payroll requirements.";
     return `
       <article class="job-card">
         <div class="job-main">
@@ -83,6 +100,7 @@ function renderJobs(jobs: Job[]): void {
           <p class="company">${escapeHtml(job.company || "Company not listed")}</p>
           <p class="source">Source: ${escapeHtml(job.source || "Unknown source")}</p>
           <p class="location">${escapeHtml(job.location || "Location not specified")}</p>
+          <p class="eligibility ${escapeHtml(eligibilityStatus)}"><strong>${escapeHtml(eligibilityLabel)}</strong><br>${escapeHtml(eligibilityMessage)}</p>
           <p class="matched">${matched ? `Matched skills: ${matched}` : "No matching skills recorded"}</p>
           <a href="${escapeHtml(safeExternalUrl(job.url))}" target="_blank" rel="noopener noreferrer">View original listing ↗</a>
         </div>
@@ -121,7 +139,7 @@ scanButton.addEventListener("click", async () => {
       detail?: string;
     };
     if (!response.ok) throw new Error(payload.detail ?? "Scan failed.");
-    scanStatus.textContent = `Fetched ${payload.fetched}; ${payload.accepted} matched the worldwide filter; ${payload.saved} new listings saved.`;
+    scanStatus.textContent = `Fetched ${payload.fetched}; ${payload.accepted} passed the Finland remote eligibility filter (EU/EEA roles need verification); ${payload.saved} new listings saved.`;
     if (payload.warnings?.length) {
       scanStatus.textContent += ` Source warnings: ${payload.warnings.join(" | ")}`;
     }
