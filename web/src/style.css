@@ -58,3 +58,5 @@ h3 { margin: 0; font-size: 1.12rem; }
 .eligibility.eu_eea_check strong { color: #f0d7a1; }
 .eligibility.unknown, .eligibility.restricted { border-color: #78554c; background: #2b211e; color: #e4b7a9; }
 .eligibility.unknown strong, .eligibility.restricted strong { color: #f0c2b5; }
+
+.not-mentioned { color: #b7b9b3; font-size: .84rem; line-height: 1.5; }
