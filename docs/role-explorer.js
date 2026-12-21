@@ -50,12 +50,14 @@
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   const normalise = (value) => String(value).normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   const t = (fi,en) => state.language==="fi"?fi:en;
-  function profileTerms(){return new Set(normalise($("skills")?.value||"").split(/\s+/).filter(Boolean));}
+  const skillSynonyms = {
+    "javascript":["javascript","js"],"typescript":["typescript"],"testing":["testing","testaus","ohjelmistotestaus"],"test automation":["test automation","testiautomaatio"],"accessibility":["accessibility","saavutettavuus"],"ui/ux":["ui ux","käyttöliittymäsuunnittelu","käytettävyys"],"troubleshooting":["troubleshooting","vianmääritys","ongelmanratkaisu"],"hardware":["hardware","laitteisto"],"networking":["networking","verkot","tietoverkot"],"customer service":["customer service","asiakaspalvelu"],"iot":["iot","esineiden internet"],"sensors":["sensors","anturit"],"automation":["automation","automaatio"],"robotics":["robotics","robotiikka"],"documentation":["documentation","dokumentointi"],"technical writing":["technical writing","tekninen kirjoittaminen"],"communications":["communications","viestintä"],"writing":["writing","kirjoittaminen","tekstintuotanto"],"editing":["editing","editointi","toimitustyö"],"social media":["social media","sosiaalinen media"],"content creation":["content creation","sisällöntuotanto"],"content management":["content management","sisällönhallinta"],"seo":["seo","hakukoneoptimointi"],"keyword research":["keyword research","avainsanatutkimus"],"digital marketing":["digital marketing","digitaalinen markkinointi"],"analytics":["analytics","analytiikka"],"campaigns":["campaigns","kampanjat","kampanjasuunnittelu"],"photography":["photography","valokuvaus"],"video editing":["video editing","videoeditointi","videon editointi"],"media production":["media production","mediatuotanto"],"video production":["video production","videotuotanto"],"audio editing":["audio editing","äänen editointi","äänieditointi"],"graphic design":["graphic design","graafinen suunnittelu"],"visual design":["visual design","visuaalinen suunnittelu"],"project coordination":["project coordination","projektikoordinointi","projektinhallinta"],"live production":["live production","suoratuotanto"],"streaming":["streaming","suoratoisto"]
+  };
+  function profileTerms(){return new Set(String($("skills")?.value||"").split(/[,;\\n]/).map(normalise).filter(Boolean));}
   function roleMatches(role,terms){
-    const haystack=normalise([role.fi,role.en,...role.aliases,...role.skills].join(" "));
-    const exactTerms=role.skills.filter(skill=>terms.has(normalise(skill)));
-    const aliases=role.aliases.filter(alias=>normalise(alias).split(" ").some(word=>word.length>3&&terms.has(word)));
-    return {count:exactTerms.length+aliases.length,matched:[...new Set([...exactTerms,...aliases])]};
+    const matches=role.skills.filter(skill=>[skill,...(skillSynonyms[skill]||[])].some(alias=>terms.has(normalise(alias))));
+    const aliases=role.aliases.filter(alias=>terms.has(normalise(alias)));
+    return {count:matches.length,matched:matches,aliasMatches:aliases};
   }
   function renderCategories(){
     const select=$("role-category"); if(!select)return;
