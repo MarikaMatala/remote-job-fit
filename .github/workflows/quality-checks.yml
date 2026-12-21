@@ -37,7 +37,7 @@ jobs:
       - name: Check browser demo JavaScript syntax and regression tests
         run: |
           node --check docs/demo.js
-          node --test docs/demo.test.js
+          node --test docs/demo.test.js tests/role-explorer.test.cjs
 
       - name: Run browser interaction and accessibility checks
         env:
