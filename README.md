@@ -61,12 +61,13 @@ pytest
 
 To use the dashboard, install its dependencies in `web/` with `npm install`. Start the API from the repository root using `uvicorn remotefit.api:app --host 127.0.0.1 --port 8000`, then run `npm run dev` from `web/`.
 
-See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
+See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, [Bilingual Job-title Taxonomy](config/job_titles.yaml) for Finnish and English role names, [Job-source Permissions](docs/JOB-SOURCE-PERMISSIONS.md) for reviewed provider rules, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
 
 ## Privacy and limitations
 
 - Personal profile and source overrides belong in local, ignored configuration files.
-- Job-source availability, API behaviour and terms may change.
+- Job-source availability, API behaviour and terms may change. Automated collection is limited to documented public feeds with explicit provider guidance; other job sites are offered as manual-search destinations only.
+- The bilingual job-title taxonomy is a search aid, not a qualification assessment. A role title being included does not mean the user's profile meets its requirements.
 - Matching and experience extraction are heuristic and can misinterpret advert wording.
 - The tool does not verify qualifications, legal work eligibility, salary suitability or hiring outcomes.
 - The public browser demo uses illustrative client-side examples only.
