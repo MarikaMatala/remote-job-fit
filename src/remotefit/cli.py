@@ -36,9 +36,9 @@ def scan(settings):
     )
     accepted = []
     for job in jobs:
-        if not is_finland_remote_candidate(job, include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True)):
+        if not is_finland_remote_candidate(job, include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True), reject_restrictions=settings["filters"].get("reject_restrictions", [])):
             continue
-        job["analysis"] = score_job(settings["profile"], job)
+        job["analysis"] = score_job(settings["profile"], job, settings["filters"].get("reject_restrictions", []))
         accepted.append(job)
     connection = connect(settings["database_path"])
     inserted = save_jobs(connection, accepted)
