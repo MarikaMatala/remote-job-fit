@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "remote-job-fit"
 version = "0.2.0"
-description = "Discover worldwide-remote jobs and compare them with a private skills profile."
+description = "Discover remote roles that may be available from Finland and compare them with a private skills profile."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
