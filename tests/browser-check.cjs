@@ -7,7 +7,8 @@ const AxeBuilder = axeModule.default || axeModule;
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
     const baseUrl = process.env.BASE_URL || "http://127.0.0.1:4173/docs/";
 
     await page.goto(baseUrl, { waitUntil: "networkidle" });
