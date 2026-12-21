@@ -9,7 +9,7 @@ This project is a local, user-operated job discovery and matching tool. It is no
 ### Remotive public API
 
 - Endpoint documented by Remotive: https://remotive.com/api/remote-jobs
-- Allowed use is limited to the documented public API, not scraping the website.
+- The API documentation says access is granted so developers can share listings with attribution, but the general Terms of Service also contain broader restrictions on reproducing and redistributing site content. These documents must be read together. This repository does not assume the API permission overrides every general restriction.\n- The Remotive adapter is therefore disabled by default in the example configuration. Enable it only after confirming that your exact personal/local use is covered by the current API terms, or obtaining written clarification from Remotive.\n- Never scrape the Remotive website; use only the documented API if enabled.
 - Every displayed listing must link to its original Remotive listing and credit Remotive as the source.
 - Do not submit or syndicate Remotive listings to third-party job boards.
 - Remotive says API data is delayed by 24 hours and recommends no more than four requests per day. The application enforces a six-hour minimum interval between requests.
@@ -21,7 +21,7 @@ Official documentation and terms: https://remotive.com/remote-jobs/api
 ### Remote OK public JSON/RSS feeds
 
 - Public feed documentation: https://www.remoteok.com/faq
-- The provider says its JSON and RSS feeds are free and do not require authentication.
+- The provider's official FAQ says its JSON and RSS feeds are free and do not require authentication. The current Terms of Service (updated 26 October 2026) also require a hyperlink back to Remote OK on the page/app screen where API data is used.
 - When sharing feed data, credit Remote OK and link directly to the original job post.
 - Keep provider notices/metadata and attribution intact. Do not scrape pages outside the documented feeds.
 - Re-check the current terms before expanding usage or deploying a hosted/public service.
