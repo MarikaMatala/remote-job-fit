@@ -107,7 +107,8 @@ def scan_jobs(request: Request):
         for job in jobs:
             if not is_finland_remote_candidate(
                 job,
-                include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True),\n                reject_restrictions=settings["filters"].get("reject_restrictions", []),
+                include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True),
+                reject_restrictions=settings["filters"].get("reject_restrictions", []),
             ):
                 continue
             job["analysis"] = score_job(settings["profile"], job, settings["filters"].get("reject_restrictions", []))
