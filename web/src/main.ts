@@ -78,6 +78,8 @@ function renderJobs(jobs: Job[]): void {
   jobList.innerHTML = jobs.map((job) => {
     const matched = (job.analysis?.matched_skills ?? [])
       .map((item) => escapeHtml(item.skill)).join(", ");
+    const notMentioned = (job.analysis?.missing_skills ?? [])
+      .map((item) => escapeHtml(item)).join(", ");
     const score = job.score === null ? "N/A" : `${Number(job.score).toFixed(1)}/10`;
     const sourceHome = job.source === "Remotive" ? "https://remotive.com/" : job.source === "Remote OK" ? "https://remoteok.com/" : "";
     const eligibility = job.analysis?.remote_eligibility;
@@ -102,7 +104,8 @@ function renderJobs(jobs: Job[]): void {
           <p class="source">Source: ${sourceHome ? `<a href="${escapeHtml(safeExternalUrl(sourceHome))}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.source)}</a>` : escapeHtml(job.source || "Unknown source")}</p>
           <p class="location">${escapeHtml(job.location || "Location not specified")}</p>
           <p class="eligibility ${escapeHtml(eligibilityStatus)}"><strong>${escapeHtml(eligibilityLabel)}</strong><br>${escapeHtml(eligibilityMessage)}</p>
-          <p class="matched">${matched ? `Matched skills: ${matched}` : "No matching skills recorded"}</p>
+          <p class="matched">${matched ? `Matched profile skills: ${matched}` : "No matching profile skills recorded"}</p>
+          <p class="not-mentioned">${notMentioned ? `Other skills in your profile not mentioned in this advert: ${notMentioned}` : "All listed profile skills were mentioned in this advert."}</p>
           <a href="${escapeHtml(safeExternalUrl(job.url))}" target="_blank" rel="noopener noreferrer">View original listing ↗</a>
         </div>
       </article>`;
