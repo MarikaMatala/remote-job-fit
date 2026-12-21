@@ -4,6 +4,7 @@
 # Jokainen testifunktio on oma tarkistuskokonaisuutensa.
 
 import csv
+import pytest
 
 from remotefit.cli import export_jobs, show_list
 from remotefit.db import connect, save_jobs
@@ -91,3 +92,8 @@ def test_email_digest_includes_source_and_original_listing(monkeypatch):
     assert "https://remoteok.com/remote-jobs/example-1" in body
 
 # FUNCTION SECTION END: test_email_digest_includes_source_and_original_listing. The next section starts at the next function or class.
+
+# TEST SECTION START: test_remotive_listings_are_never_forwarded_by_email.
+def test_remotive_listings_are_never_forwarded_by_email():
+    with pytest.raises(RuntimeError, match="excluded from email digests"):
+        send_digest({}, [{"source": "Remotive", "title": "Example role"}])
