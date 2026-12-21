@@ -15,7 +15,7 @@ Remote Job Fit explores public job listings and compares their requirements with
 - Stores discovered listings in a local SQLite database.
 - Supports CSV export and optional email digests.
 - Includes a Python API and optional TypeScript dashboard.
-- Provides a simplified client-side [browser demo](https://marikamatala.github.io/remote-job-fit/). The demo does not run the Python backend or fetch live listings.
+- Provides a client-side [browser demo](https://marikamatala.github.io/remote-job-fit/) with a bilingual role explorer, skill-overlap indicators, remote-location checks and a directory of original job-search sources. The public demo does not run the Python backend or fetch, cache or reproduce live listings.
 
 A match score is a text-based estimate, not a hiring probability or a decision about eligibility. Always verify location, experience, language and other requirements in the original job advert.
 
@@ -70,7 +70,7 @@ See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings
 - The bilingual job-title taxonomy is a search aid, not a qualification assessment. A role title being included does not mean the user's profile meets its requirements.
 - Matching and experience extraction are heuristic and can misinterpret advert wording.
 - The tool does not verify qualifications, legal work eligibility, salary suitability or hiring outcomes.
-- The public browser demo uses illustrative client-side examples only.
+- The public browser demo uses illustrative client-side examples and role-search vocabulary only; its source directory opens provider websites for manual searches and does not scrape them.
 
 ## Development
 
