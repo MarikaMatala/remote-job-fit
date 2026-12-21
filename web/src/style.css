@@ -51,3 +51,10 @@ h3 { margin: 0; font-size: 1.12rem; }
 }
 
 /* END OF STYLESHEET. */
+
+.eligibility { margin: 10px 0; padding: 9px 11px; border: 1px solid #59634d; border-radius: 9px; background: #222b24; color: #c9d8c5; font-size: .82rem; line-height: 1.5; }
+.eligibility strong { color: #d7e5bf; }
+.eligibility.eu_eea_check { border-color: #8a7047; background: #2b261d; color: #e4c997; }
+.eligibility.eu_eea_check strong { color: #f0d7a1; }
+.eligibility.unknown, .eligibility.restricted { border-color: #78554c; background: #2b211e; color: #e4b7a9; }
+.eligibility.unknown strong, .eligibility.restricted strong { color: #f0c2b5; }
