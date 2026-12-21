@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Initialise temporary npm workspace
+        run: npm init -y
+
       - name: Install browser and validation tools
         run: npm install --no-save --no-package-lock playwright @axe-core/playwright html-validate linkinator
 
