@@ -109,14 +109,14 @@ def is_worldwide_remote(job, reject_restrictions=None):
 
 
 # SECTION: conservative country eligibility for people applying from Finland.
-_FINLAND_RE = re.compile(r"(?<!\\w)(?:finland|suomi)(?!\\w)", re.IGNORECASE)
-_EUROPE_RE = re.compile(r"(?<!\\w)(?:eu|european union|eea|europe)(?!\\w)", re.IGNORECASE)
-_REMOTE_GENERIC_RE = re.compile(r"(?<!\\w)(?:remote|etätyö|etänä)(?!\\w)", re.IGNORECASE)
+_FINLAND_RE = re.compile(r"(?<!\w)(?:finland|suomi)(?!\w)", re.IGNORECASE)
+_EUROPE_RE = re.compile(r"(?<!\w)(?:eu|european union|eea|europe)(?!\w)", re.IGNORECASE)
+_REMOTE_GENERIC_RE = re.compile(r"(?<!\w)(?:remote|etätyö|etänä)(?!\w)", re.IGNORECASE)
 _NON_FINLAND_ONLY_PATTERNS = (
-    r"\\b(?:us|u\\.s\\.|usa|united states|uk|u\\.k\\.|united kingdom|canada|australia|india|singapore|new zealand) only\\b",
-    r"\\b(?:only applicants|only candidates) (?:located|based|residing) in (?!finland|suomi|the eu|eu\\b|europe|eea\\b)[a-z][a-z /-]{1,35}",
-    r"\\b(?:must be based|must reside|must live|must be located) in (?!finland|suomi|the eu|eu\\b|europe|eea\\b)[a-z][a-z /-]{1,35}",
-    r"\\b(?:authorized|authorised) to work in (?:the )?(?:us|u\\.s\\.|usa|united states|uk|u\\.k\\.|united kingdom|canada|australia|india)\\b",
+    r"\b(?:us|u\.s\.|usa|united states|uk|u\.k\.|united kingdom|canada|australia|india|singapore|new zealand) only\b",
+    r"\b(?:only applicants|only candidates) (?:located|based|residing) in (?!finland|suomi|the eu|eu\b|europe|eea\b)[a-z][a-z /-]{1,35}",
+    r"\b(?:must be based|must reside|must live|must be located) in (?!finland|suomi|the eu|eu\b|europe|eea\b)[a-z][a-z /-]{1,35}",
+    r"\b(?:authorized|authorised) to work in (?:the )?(?:us|u\.s\.|usa|united states|uk|u\.k\.|united kingdom|canada|australia|india)\b",
 )
 
 
@@ -146,7 +146,7 @@ def classify_finland_remote_eligibility(job):
         en = "The advert contains a geographic restriction that excludes Finland."
         verify = True
     elif _FINLAND_RE.search(structured) or re.search(
-        r"\\b(?:remote from|work from|based in|located in|eligible to work from) finland\\b|\\b(?:etätyö|etänä) suomesta\\b",
+        r"\b(?:remote from|work from|based in|located in|eligible to work from) finland\b|\b(?:etätyö|etänä) suomesta\b",
         description, re.IGNORECASE,
     ):
         status = "finland"
@@ -154,7 +154,7 @@ def classify_finland_remote_eligibility(job):
         en = "Finland is explicitly mentioned in the listing's location information."
         verify = True
     elif any(
-        re.search(r"(?<!\\w)" + re.escape(marker) + r"(?!\\w)", structured, re.IGNORECASE)
+        re.search(r"(?<!\w)" + re.escape(marker) + r"(?!\w)", structured, re.IGNORECASE)
         for marker in WORLDWIDE_MARKERS
         if marker not in {"any location", "open to any location"}
     ):
@@ -163,7 +163,7 @@ def classify_finland_remote_eligibility(job):
         en = "The listing explicitly describes the role as worldwide remote."
         verify = True
     elif _EUROPE_RE.search(structured) or re.search(
-        r"\\b(?:remote from|work from|based in|eligible to work from) (?:the )?(?:eu|europe|eea)\\b",
+        r"\b(?:remote from|work from|based in|eligible to work from) (?:the )?(?:eu|europe|eea)\b",
         description, re.IGNORECASE,
     ):
         status = "eu_eea_check"
