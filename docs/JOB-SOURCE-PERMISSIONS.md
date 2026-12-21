@@ -51,7 +51,7 @@ Official API terms: https://tyomarkkinatori.fi/en/instructions-and-support/inter
 3. Do not republish a provider's listings as this project's own job board. This project is for personal discovery; each result must preserve the provider name and original listing URL.
 4. Keep source fetches rate-limited and user-initiated or conservatively scheduled. Respect provider-specific limits and notices.
 5. Store only what is needed for personal matching. Retain the source URL and fetch timestamp. Revalidate a listing before presenting it as active; remove withdrawn/expired listings from active results.
-6. Do not send provider listings to third parties or email them to other people. Personal exports/digests must remain private to the local user and retain source attribution.
+6. Do not send provider listings to third parties or email them to other people. Remotive listings are explicitly excluded from email digests because the recipient cannot be reliably verified and Remotive's general terms prohibit forwarding listings. Any permitted personal exports/digests must remain private to the local user and retain source attribution.
 7. Do not use job descriptions to train models or send them to external AI services unless the provider's terms and the user's consent explicitly permit it.
 8. Do not expose a public endpoint or hosted dashboard that redistributes provider content without obtaining the required permission first.
 9. Treat location, work authorisation, language, salary, seniority and contract type as uncertain unless the listing states them. Link to the original listing and require the user to verify.
