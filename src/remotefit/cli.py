@@ -106,13 +106,22 @@ def digest(settings):
     for job in jobs:
         import json
         job["analysis"] = json.loads(job.get("analysis_json") or "{}")
-    # Mark as sent only after SMTP confirms successful message delivery.
+    # Remotive terms restrict forwarding listings by email; do not include them.
+    digest_jobs = [job for job in jobs if job.get("source") != "Remotive"]
+    excluded = len(jobs) - len(digest_jobs)
+    if excluded:
+        print(f"Skipped {excluded} Remotive listing(s): provider terms do not allow forwarding them by email.")
+    if not digest_jobs:
+        connection.close()
+        print("No email-eligible listings to send.")
+        return
+    # Mark only included listings as sent after SMTP confirms delivery.
     try:
-        send_digest(settings["smtp"], jobs)
-        mark_jobs_sent(connection, [job["id"] for job in jobs])
+        send_digest(settings["smtp"], digest_jobs)
+        mark_jobs_sent(connection, [job["id"] for job in digest_jobs])
     finally:
         connection.close()
-    print(f"Email digest sent with {len(jobs)} unsent saved listings.")
+    print(f"Email digest sent with {len(digest_jobs)} listings.")
 
 
 # SECTION 5 START: parse command-line arguments and dispatch the selected command.
