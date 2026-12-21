@@ -39,7 +39,7 @@
     media:{fi:"Media ja AV",en:"Media and AV"}
   };
   const sources = [
-    {name:"Remotive",url:"https://remotive.com/remote-jobs",noteFi:"Dokumentoitu julkinen API. Ilmoitusta näytettäessä säilytä Remotive-lähdemerkintä ja alkuperäinen linkki; enintään 4 API-pyyntöä päivässä.",noteEn:"Documented public API. Preserve Remotive attribution and the original listing link; no more than 4 API requests per day."},
+    {name:"Remotive",url:"https://remotive.com/remote-jobs",noteFi:"Dokumentoitu julkinen API, mutta automaattinen haku on oletuksena pois käytöstä, kunnes käyttöehtojen soveltuvuus on varmistettu. Jos käytät API:a, säilytä Remotive-lähdemerkintä ja alkuperäinen linkki; enintään 4 pyyntöä päivässä.",noteEn:"Documented public API, but automated fetching is disabled by default until the applicable terms are confirmed. If enabled, preserve Remotive attribution and the original listing link; no more than 4 requests per day."},
     {name:"Remote OK",url:"https://remoteok.com/",noteFi:"Julkiset JSON/RSS-syötteet. Säilytä Remote OK -lähdemerkintä ja alkuperäinen ilmoituslinkki.",noteEn:"Public JSON/RSS feeds. Preserve Remote OK attribution and the original job-post link."},
     {name:"Jobs Portal Finland",url:"https://www.jobsportal.fi/",noteFi:"Manuaalinen haku palvelun omalla sivustolla.",noteEn:"Search manually on the provider's own website."},
     {name:"Work in Finland",url:"https://www.workinfinland.com/en/open-jobs/",noteFi:"Manuaalinen haku; ei automaattista keräämistä tässä projektissa.",noteEn:"Manual search; no automated collection in this project."},
