@@ -468,7 +468,7 @@ def score_job(profile, job):
         "missing_skills": missing,
         "requirement_summary": requirement_summary,
         "score_type": "weighted_keyword_match_not_hiring_probability",
-        "experience_requirements": analyze_experience_requirements(job),
+        "experience_requirements": analyze_experience_requirements(job),\n        "remote_eligibility": classify_finland_remote_eligibility(job),
         "scoring_notes": [
             "Required, preferred and optional wording is inferred from nearby advert text.",
             "Skill level is penalized only when an explicit proficiency cue is found nearby.",
