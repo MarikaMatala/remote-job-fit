@@ -1,6 +1,6 @@
 # Job-source permissions and data-handling policy
 
-Last reviewed: 2026-12-21
+Last reviewed: 2026-12-21 (official provider pages checked again for the browser-demo update)
 
 This project is a local, user-operated job discovery and matching tool. It is not an official employment service, a recruitment agency, or a public job board. Provider permission is source-specific: a public webpage, RSS feed, or API must never be treated as blanket permission to scrape, republish, or store its content.
 
@@ -55,7 +55,7 @@ Official API terms: https://tyomarkkinatori.fi/en/instructions-and-support/inter
 7. Do not use job descriptions to train models or send them to external AI services unless the provider's terms and the user's consent explicitly permit it.
 8. Do not expose a public endpoint or hosted dashboard that redistributes provider content without obtaining the required permission first.
 9. Treat location, work authorisation, language, salary, seniority and contract type as uncertain unless the listing states them. Link to the original listing and require the user to verify.
-10. If a provider's terms are unclear or change, disable automated fetching for that source until permission is confirmed.
+10. If a provider's terms are unclear or change, disable automated fetching for that source until permission is confirmed.\n11. The public GitHub Pages demo must remain a manual-search and illustrative interface: it must not fetch, cache, or display live third-party job listings. The local Python application is separate from the public demo.
 
 ## Important distinction
 
