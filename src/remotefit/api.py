@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
-from .analysis import is_finland_remote_candidate, score_job
+from .analysis import is_finland_remote_candidate, is_worldwide_remote, score_job
 from .config import load_settings
 from .db import connect, list_jobs, save_jobs, save_source_notice
 from .sources import fetch_all
