@@ -45,6 +45,13 @@ The project is intentionally public so that its implementation and learning proc
 
 > **CI status:** GitHub Actions runs the Python tests, TypeScript dashboard build, and browser-demo JavaScript syntax check on pushes and pull requests. These checks are blocking: a failure makes the workflow fail. Branch protection is not currently configured, so maintainers should require the checks and pull requests through a GitHub branch protection rule or repository ruleset.
 
+
+## Automated quality checks
+
+[![Demo quality checks](https://github.com/MarikaMatala/remote-job-fit/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/MarikaMatala/remote-job-fit/actions/workflows/quality-checks.yml)
+
+GitHub Actions runs the Python test suite, builds the TypeScript dashboard, checks the public demo's JavaScript, validates its HTML, and checks local demo links. Playwright tests the browser demo in Chromium and axe-core checks selected WCAG-related accessibility rules. Dependency audits are also part of the existing test workflow. These checks do not certify the full application for production use.
+
 ## Live demo
 
 A hosted browser demo is **not currently available**. The TypeScript dashboard in `web/` is intended to run locally alongside the Python API; it is not a standalone static website. Follow the local installation instructions below to run the project.
