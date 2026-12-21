@@ -64,10 +64,11 @@ def show_list(settings):
     if not rows:
         print("No jobs saved yet. Run 'remotefit scan' first.")
         return
+    source_homepages = {"Remotive": "https://remotive.com/", "Remote OK": "https://remoteok.com/"}
     for row in rows:
         print(
             f"[{row['score'] if row['score'] is not None else 'N/A'}/10] "
-            f"{row['title']} — {row['company']} | Source: {row['source']} | "
+            f"{row['title']} — {row['company']} | Source: {row['source']} ({source_homepages.get(row['source'], 'not supplied')}) | "
             f"Published: {row['published_at'] or 'unknown'} | "
             f"Deadline: {row['deadline'] or 'not provided'} | "
             f"First seen: {row['first_seen_at']}\nOriginal listing: {row['url']}\n"
