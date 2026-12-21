@@ -7,6 +7,25 @@ An open-source, configurable experiment for exploring job discovery and comparin
 The first version was created to help its author map their own skills and explore suitable job titles across IT, ICT, software development, digital media, design, and communications. The public project has since been made generic so anyone can adapt it to their own background, interests, experience, and career goals. The example role titles and skill groups are starting points only—not a CV, a list of required skills, or verified qualifications. Keep your personal profile in the private local configuration file. The public repository contains no personal profile, contact details, passwords, API keys, access tokens, or email credentials.
 
 
+## My role and responsibilities
+
+I am the project owner and primary developer. I defined the problem and project scope, designed the workflow, and developed the application as an independent learning and portfolio project. My work includes:
+
+- Designing the overall solution and separating the Python job-processing/API layer from the TypeScript browser dashboard.
+- Building and integrating job-source adapters, remote-location filtering, configurable profile-based skill matching, local SQLite storage, CLI workflows and the FastAPI interface.
+- Developing the dashboard and the public, simplified browser demo, while keeping their capabilities and limitations clearly documented.
+- Creating configuration templates and privacy safeguards so personal job-search data and credentials remain local.
+- Writing tests, reviewing behaviour, investigating issues, maintaining CI checks, and documenting setup, limitations and development decisions.
+
+This is a hands-on development project and learning work sample. I make and document implementation decisions, use tests and feedback to iterate, and do not present the project as a commercial recruitment product or as evidence of specialist-level experience in every technology listed.
+
+## Screenshots and demo
+
+- **Interactive browser demo:** [Remote Job Fit demo](https://marikamatala.github.io/remote-job-fit/) — simplified client-side example only; it does not run the Python backend or fetch live listings.
+- **Full dashboard:** no hosted deployment; run the TypeScript dashboard and local Python API using the instructions below.
+- Screenshots: no dedicated screenshot gallery is currently maintained in this README.
+
+
 ## Security
 
 See [SECURITY.md](SECURITY.md) for guidance on protecting local profile data, credentials, exports and responsible vulnerability reporting.
