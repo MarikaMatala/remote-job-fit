@@ -173,32 +173,37 @@ excluded_keywords:
 ```yaml
 sources:
   remotive:
-    enabled: true
+    enabled: false
     url: "https://remotive.com/api/remote-jobs"
   remoteok:
-    enabled: false
+    enabled: true
     url: "https://remoteok.com/api"
 ```
 
-Set `enabled` to `true` to request listings or `false` to skip that source. The current version has adapters for `remotive` and `remoteok`. The source key must match an adapter in `src/remotefit/sources.py`.
+Set `enabled` to `true` to request listings or `false` to skip that source. The current version has adapters for `remotive` and `remoteok`. Remote OK is enabled by default; Remotive is disabled by default until you confirm that the exact use is covered by its API guidance and broader Terms of Service. The source key must match an adapter in `src/remotefit/sources.py`.
 
-### Worldwide / work-from-anywhere eligibility
+### Remote work eligibility from Finland
 
-The Python filter accepts a listing as worldwide only when an explicit signal appears in a structured location or eligibility field, such as `location`, `candidate_required_location`, `eligible_locations`, `eligible_countries`, `work_location`, `remote_scope`, or provider tags. A mention in the job title or free-text description alone is not enough. Generic labels such as `Remote`, `Hybrid`, or `Flexible` do not mean worldwide eligibility.
+The scanner is designed to find remote listings that may be workable from Finland. It classifies location evidence into four practical groups:
 
-Configured restriction phrases are checked across the listing text and override a worldwide marker. This is intentionally conservative: a legitimate global role may be missed if the provider does not expose structured eligibility data. Always verify country, residency, work-authorisation, and time-zone requirements on the employer's original application page.
+- `finland`: Finland is explicitly named in the provider's location field or the description says the role can be worked from Finland.
+- `worldwide`: a documented structured location field explicitly says worldwide / work from anywhere in the world.
+- `eu_eea_check`: the listing says EU, EEA or Europe. These roles are included for review, not treated as guaranteed eligibility; the employer may still limit hiring countries or payroll.
+- `unknown` or `restricted`: generic "Remote" without eligible countries, or an explicit restriction that excludes Finland. These are not added to the Finland-focused results by default.
 
-Changing an endpoint URL does not automatically support a new job board. A new provider usually needs a new adapter that maps its response fields to the application's common job format. Review provider terms, documentation, and rate limits before using an endpoint.
+Set `include_eu_eea_for_manual_check: false` to exclude EU/EEA/Europe listings until you can confirm Finland eligibility. Add only specific country restrictions to `reject_restrictions`; broad phrases such as "must be based in" would incorrectly exclude Finland-based roles too.
+
+The classifier is a text heuristic. It cannot determine tax residence, employer-of-record coverage, right to work, contractor status, payroll availability or time-zone feasibility. Always check the employer's original advert before applying.
 
 **Remotive request interval:** the application enforces a six-hour minimum interval for each Remotive API endpoint (at most four requests per 24 hours). The timestamp is stored locally under `~/.cache/remote-job-fit/` or the directory set by `REMOTE_JOB_FIT_CACHE_DIR`; the raw feed response is not cached. A repeated scan inside the interval reports a source warning instead of making another request.
 
-**Provider attribution and terms:** dashboard, CLI, CSV and email outputs identify the source and retain the original listing URL. Remotive's API guidance asks developers to credit Remotive and link to the original listing, but its general Terms of Service also contain restrictions on copying or redistributing listing content. Those documents should be read together; this project does not treat API availability as blanket permission to republish listings. Before distributing stored listing descriptions or bulk exports, seek clarification from Remotive. Remote OK's feed also requires source credit and a link to the original listing.
+**Provider attribution and terms:** dashboard, CLI, CSV and email outputs identify the source and retain the original listing URL. Remotive listings are excluded from email digests; its general terms prohibit forwarding job listings, and the recipient cannot be verified by the app. Remotive's API guidance asks developers to credit Remotive and link to the original listing, but its general Terms of Service also contain restrictions on copying or redistributing listing content. Those documents should be read together; this project does not treat API availability as blanket permission to republish listings. Before distributing stored listing descriptions or bulk exports, seek clarification from Remotive. Remote OK's feed also requires source credit and a link to the original listing.
 
 ### Add or remove location restriction phrases
 
 ```yaml
 filters:
-  worldwide_only: true
+  include_eu_eea_for_manual_check: true
   reject_restrictions:
     - "us only"
     - "must be based in"
@@ -208,7 +213,7 @@ filters:
 
 Add phrases that commonly indicate the job is limited to a country, region, or residency. Remove a phrase only if you understand the consequences.
 
-**Important:** the filter requires an explicit worldwide marker in a structured provider field and rejects listings containing configured phrases or a limited set of common country, work-authorisation, and time-zone restriction patterns. This is still a heuristic—not a complete legal or eligibility parser—and can miss restrictions expressed in other wording or languages. The `worldwide_only` setting is descriptive in this MVP; the code currently applies the worldwide check regardless of that value. Always check the employer's original listing.
+**Important:** the filter includes Finland-explicit and worldwide listings, plus EU/EEA/Europe listings when the manual-review option is enabled. Generic remote listings with no eligible country information are excluded. This remains a heuristic and may miss restrictions expressed in other wording or languages. Always check the employer's original listing.
 
 ## 5. Email settings: .env
 
@@ -328,7 +333,7 @@ Do not force-add private files with `git add -f`. If you accidentally commit a s
 | Excluded keywords | Stored; not yet applied |
 | Supported source enable/disable | Works for the two built-in adapters |
 | Source endpoint URL | Used by the matching built-in adapter |
-| Restriction phrases | Used by the worldwide filter |
+| Restriction phrases | Used by the Finland remote-eligibility filter |
 | SMTP settings | Used by the optional email digest |
 | Database path | Used for local SQLite storage |
 | Applicant counts and hiring probabilities | Not currently collected or predicted |

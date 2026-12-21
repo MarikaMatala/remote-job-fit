@@ -1,0 +1,98 @@
+# Bilingual job-title search taxonomy
+# Search vocabulary only. These titles are not claims that the user is qualified for every role.
+# Keep Finnish and English variants together to support searches in both languages.
+
+version: 1
+languages: [fi, en]
+categories:
+  - id: software_development
+    label:
+      fi: Ohjelmistokehitys ja web
+      en: Software development and web
+    titles:
+      - {fi: Junior-ohjelmistokehittäjä, en: Junior Software Developer}
+      - {fi: Web-kehittäjä, en: Web Developer}
+      - {fi: Frontend-kehittäjä, en: Frontend Developer}
+      - {fi: Full-stack-kehittäjä, en: Full-stack Developer}
+      - {fi: Sovelluskehittäjä, en: Application Developer}
+      - {fi: JavaScript-kehittäjä, en: JavaScript Developer}
+      - {fi: TypeScript-kehittäjä, en: TypeScript Developer}
+      - {fi: Käyttöliittymäkehittäjä, en: UI Developer}
+      - {fi: Saavutettavuusasiantuntija, en: Web Accessibility Specialist}
+  - id: it_support
+    label:
+      fi: IT-tuki ja järjestelmät
+      en: IT support and systems
+    titles:
+      - {fi: IT-tukihenkilö, en: IT Support Specialist}
+      - {fi: Tekninen tukihenkilö, en: Technical Support Specialist}
+      - {fi: Service desk -asiantuntija, en: Service Desk Analyst}
+      - {fi: Käyttäjätukiasiantuntija, en: User Support Specialist}
+      - {fi: Lähitukihenkilö, en: Desktop Support Technician}
+      - {fi: IT-koordinaattori, en: IT Coordinator}
+      - {fi: Järjestelmäasiantuntija, en: Systems Specialist}
+  - id: quality_assurance
+    label:
+      fi: Testaus ja laadunvarmistus
+      en: Testing and quality assurance
+    titles:
+      - {fi: Ohjelmistotestaaja, en: Software Tester}
+      - {fi: Junior QA-testaaja, en: Junior QA Tester}
+      - {fi: Laadunvarmistuksen asiantuntija, en: Quality Assurance Analyst}
+      - {fi: Testausasiantuntija, en: Test Analyst}
+      - {fi: Saavutettavuustestaaja, en: Accessibility Tester}
+      - {fi: Käytettävyystestaaja, en: Usability Tester}
+  - id: iot_technical
+    label:
+      fi: IoT, automaatio ja tekniset tehtävät
+      en: IoT, automation and technical roles
+    titles:
+      - {fi: IoT-asiantuntija, en: IoT Specialist}
+      - {fi: IoT-kehittäjä, en: IoT Developer}
+      - {fi: Junior automaatioasiantuntija, en: Junior Automation Specialist}
+      - {fi: Tekninen asiantuntija, en: Technical Specialist}
+      - {fi: Tekninen dokumentoija, en: Technical Documentation Specialist}
+      - {fi: Robotiikan teknikko, en: Robotics Technician}
+  - id: communications
+    label:
+      fi: Viestintä ja sisällöt
+      en: Communications and content
+    titles:
+      - {fi: Viestintäassistentti, en: Communications Assistant}
+      - {fi: Viestintäkoordinaattori, en: Communications Coordinator}
+      - {fi: Viestinnän asiantuntija, en: Communications Specialist}
+      - {fi: Sisällöntuottaja, en: Content Creator}
+      - {fi: Sisältöasiantuntija, en: Content Specialist}
+      - {fi: Verkkosisällöntuottaja, en: Web Content Specialist}
+      - {fi: Tekninen kirjoittaja, en: Technical Writer}
+      - {fi: Toimittaja, en: Journalist}
+      - {fi: Digitaalisen sisällön tuottaja, en: Digital Content Producer}
+      - {fi: Sisäisen viestinnän asiantuntija, en: Internal Communications Specialist}
+  - id: marketing
+    label:
+      fi: Markkinointi ja digitaalinen markkinointi
+      en: Marketing and digital marketing
+    titles:
+      - {fi: Markkinointiassistentti, en: Marketing Assistant}
+      - {fi: Markkinointikoordinaattori, en: Marketing Coordinator}
+      - {fi: Digitaalisen markkinoinnin asiantuntija, en: Digital Marketing Specialist}
+      - {fi: Sisältömarkkinoinnin asiantuntija, en: Content Marketing Specialist}
+      - {fi: Hakukoneoptimoinnin asiantuntija, en: SEO Specialist}
+      - {fi: Hakukonemarkkinoinnin asiantuntija, en: Search Marketing Specialist}
+      - {fi: Sosiaalisen median asiantuntija, en: Social Media Specialist}
+      - {fi: Markkinointiviestinnän koordinaattori, en: Marketing Communications Coordinator}
+      - {fi: Kampanjakoordinaattori, en: Campaign Coordinator}
+  - id: media_production
+    label:
+      fi: Media- ja AV-tuotanto
+      en: Media and audiovisual production
+    titles:
+      - {fi: Mediatuottaja, en: Media Producer}
+      - {fi: Videotuottaja, en: Video Producer}
+      - {fi: Videoeditoija, en: Video Editor}
+      - {fi: Multimediaosaaja, en: Multimedia Specialist}
+      - {fi: Audiovisuaalisen tuotannon koordinaattori, en: AV Production Coordinator}
+      - {fi: Podcast-tuottaja, en: Podcast Producer}
+      - {fi: Verkkolähetystuottaja, en: Webcast Producer}
+      - {fi: Graafinen suunnittelija, en: Graphic Designer}
+      - {fi: Digitaalinen suunnittelija, en: Digital Designer}

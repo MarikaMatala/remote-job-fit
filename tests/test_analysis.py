@@ -3,7 +3,10 @@
 # Structure: test setup and helper functions first, followed by individual test cases.
 # Jokainen testifunktio on oma tarkistuskokonaisuutensa.
 
-from remotefit.analysis import analyze_experience_requirements, applicant_baseline, is_worldwide_remote, score_job
+from remotefit.analysis import (
+    analyze_experience_requirements, applicant_baseline, classify_finland_remote_eligibility,
+    is_finland_remote_candidate, is_worldwide_remote, score_job,
+)
 
 
 # TEST SECTION START: test_worldwide_requires_explicit_structured_eligibility_signal.
@@ -203,5 +206,35 @@ def test_worldwide_structured_signal_is_rejected_when_restriction_is_present():
         "description": "Applicants must be resident in the United States."
     }
     assert not is_worldwide_remote(job, ["United States"])
+
+
+# TEST SECTION START: test_finland_remote_eligibility_is_conservative.
+def test_finland_remote_eligibility_is_conservative():
+    assert classify_finland_remote_eligibility({"location": "Remote - Finland"})["status"] == "finland"
+    assert classify_finland_remote_eligibility({"location": "Worldwide"})["status"] == "worldwide"
+    assert classify_finland_remote_eligibility({"location": "Remote - EU/EEA"})["status"] == "eu_eea_check"
+    assert classify_finland_remote_eligibility({"location": "Remote - Europe"})["status"] == "eu_eea_check"
+    assert classify_finland_remote_eligibility({"location": "US only"})["status"] == "restricted"
+    assert classify_finland_remote_eligibility({
+        "location": "Worldwide",
+        "description": "Applicants must be based in the United States."
+    })["status"] == "restricted"
+    assert classify_finland_remote_eligibility({"location": "Remote"})["status"] == "unknown"
+
+
+# TEST SECTION START: test_finland_remote_candidate_filter_requires_country_evidence.
+def test_finland_remote_candidate_filter_requires_country_evidence():
+    assert is_finland_remote_candidate({"location": "Finland"})
+    assert is_finland_remote_candidate({"location": "Worldwide"})
+    assert is_finland_remote_candidate({"location": "EU/EEA"})
+    assert not is_finland_remote_candidate({"location": "Remote"})
+    assert not is_finland_remote_candidate({"location": "EU/EEA"}, include_eu_eea=False)
+    assert not is_finland_remote_candidate(
+        {"location": "Worldwide", "description": "US only"},
+    )
+    assert not is_finland_remote_candidate(
+        {"location": "Worldwide", "description": "Applicants must be based in Canada."},
+        reject_restrictions=["Canada"],
+    )
 
 # FUNCTION SECTION END: test_worldwide_structured_signal_is_rejected_when_restriction_is_present. The next section starts at the next function or class.

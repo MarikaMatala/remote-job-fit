@@ -25,10 +25,13 @@ def test_cli_digest_sends_only_unsent_jobs_and_marks_after_success(tmp_path, mon
     settings = {"database_path": str(database), "smtp": {"host": "smtp.example"}}
 
     cli.digest(settings)
-    assert len(sent) == 2
+    assert len(sent) == 1
+    assert sent[0]["source"] == "Remote OK"
     cli.digest(settings)
-    assert len(sent) == 2
-    assert "No unsent saved listings" in capsys.readouterr().out
+    assert len(sent) == 1
+    output = capsys.readouterr().out
+    assert "Skipped 1 Remotive listing" in output
+    assert "No email-eligible listings to send" in output
 
 
 # TEST SECTION START: test_cli_digest_does_not_mark_jobs_when_smtp_fails.

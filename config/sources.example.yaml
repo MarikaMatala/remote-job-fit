@@ -5,6 +5,9 @@
 
 # JOB SOURCE AND LOCATION FILTER SETTINGS
 # WORK IN PROGRESS: provider integrations and filter behavior may change.
+# Remote OK is enabled by default because its official FAQ documents free public JSON/RSS feeds.
+# Remotive is disabled by default until you have reviewed its API guidance and
+# broader Terms of Service and confirmed that your exact use is covered.
 # The built-in public feeds currently do not require API keys. Do not add
 # private endpoints, access tokens, or API credentials to this public template.
 # Copy this file to config/sources.yaml to customize it locally.
@@ -24,27 +27,25 @@
 #   A listing containing one of these phrases is rejected by the current filter.
 #   This is a simple text check, not a complete legal/work-eligibility parser.
 #
-# Note: the filter requires a worldwide marker in structured location or
-# eligibility data. Common restrictions are checked in listing text, but this
-# heuristic is not a complete legal, residency, or time-zone eligibility parser.
+# The Finland-focused filter includes listings that explicitly mention Finland
+# or worldwide remote work. EU/EEA/Europe-wide roles can be included for manual
+# verification because they do not automatically guarantee hiring from Finland.
+# Generic "remote" listings with no eligible country information are excluded.
+# This is a conservative text heuristic, not a legal or payroll eligibility check.
 
 sources:
   remotive:
-    enabled: true
+    enabled: false
     url: "https://remotive.com/api/remote-jobs"
   remoteok:
     enabled: true
     url: "https://remoteok.com/api"
 
 filters:
-  worldwide_only: true
+  include_eu_eea_for_manual_check: true
   reject_restrictions:
     - "us only"
     - "usa only"
     - "united states only"
     - "uk only"
     - "canada only"
-    - "europe only"
-    - "must be based in"
-    - "must reside in"
-    - "authorized to work in"

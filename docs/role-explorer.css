@@ -1,0 +1,33 @@
+/* Role explorer: searchable role cards and source directory. */
+.role-explorer,.source-directory{margin-top:50px;scroll-margin-top:20px}
+.role-explorer-shell{padding:clamp(18px,3vw,28px);border:1px solid #725536;border-radius:18px;background:linear-gradient(145deg,rgba(49,43,33,.88),rgba(27,25,21,.98));box-shadow:0 16px 38px rgba(0,0,0,.18)}
+.role-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:12px;margin:20px 0 10px}
+.role-controls label{margin:0}.role-controls input,.role-controls select{margin-top:6px}
+.role-summary{margin:10px 0 16px;color:var(--bronze-light);font-size:.82rem;font-weight:800}
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.role-card{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(61,51,37,.58),rgba(24,22,19,.94));}
+.role-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.role-category{color:var(--bronze-light);font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.role-score{padding:4px 8px;border:1px solid rgba(169,199,165,.35);border-radius:99px;color:#c5dfc3;font-size:.7rem;font-weight:900}
+.role-card h3{margin:13px 0 2px;font-size:1.18rem}
+.role-alt{margin:0;color:var(--muted);font-size:.78rem}
+.role-meter{height:7px;margin:13px 0;background:#38332b;border-radius:20px;overflow:hidden}
+.role-meter span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--green),var(--bronze),var(--gold))}
+.role-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.role-skills span{padding:4px 7px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.68rem}
+.role-skills span.is-match{border-color:rgba(169,199,165,.55);background:rgba(91,119,91,.22);color:#c5dfc3}
+.role-use{margin-top:auto;padding:9px 11px;border:1px solid #8a663c;border-radius:9px;background:rgba(193,139,85,.12);color:var(--bronze-light);font-size:.78rem;font-weight:850;cursor:pointer}
+.role-use:hover{background:rgba(193,139,85,.24)}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.source-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;padding:17px;border:1px solid var(--line);border-radius:13px;background:rgba(33,30,25,.82)}
+.source-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--bronze);border-radius:12px;background:rgba(193,139,85,.12);color:var(--gold);font:700 1.15rem "Lora",Georgia,serif}
+.source-card h3{margin:0 0 5px;font-size:1.08rem}
+.source-card p{margin:0 0 8px;color:var(--muted);font-size:.78rem;line-height:1.55}
+.source-card a{font-size:.78rem;font-weight:850}
+.remote-checklist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.remote-checklist article{padding:13px;border:1px dashed #725536;border-radius:11px;background:rgba(193,139,85,.06)}
+.remote-checklist strong{display:block;color:var(--gold);font-size:.78rem}
+.remote-checklist span{display:block;margin-top:4px;color:var(--muted);font-size:.72rem;line-height:1.45}
+@media(max-width:850px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.remote-checklist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.role-grid,.source-grid,.role-controls,.remote-checklist{grid-template-columns:1fr}}
+\n.role-legend{margin:0 0 15px;color:var(--muted);font-size:.76rem;line-height:1.55}\n

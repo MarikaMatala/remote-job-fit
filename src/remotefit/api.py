@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
-from .analysis import is_worldwide_remote, score_job
+from .analysis import is_finland_remote_candidate, is_worldwide_remote, score_job
 from .config import load_settings
 from .db import connect, list_jobs, save_jobs, save_source_notice
 from .sources import fetch_all
@@ -105,11 +105,13 @@ def scan_jobs(request: Request):
         )
         accepted = []
         for job in jobs:
-            if not is_worldwide_remote(
-                job, settings["filters"].get("reject_restrictions", [])
+            if not is_finland_remote_candidate(
+                job,
+                include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True),
+                reject_restrictions=settings["filters"].get("reject_restrictions", []),
             ):
                 continue
-            job["analysis"] = score_job(settings["profile"], job)
+            job["analysis"] = score_job(settings["profile"], job, settings["filters"].get("reject_restrictions", []))
             accepted.append(job)
 
         connection = connect(settings["database_path"])

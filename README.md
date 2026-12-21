@@ -8,14 +8,14 @@ Remote Job Fit explores public job listings and compares their requirements with
 
 ## Features
 
-- Retrieves listings from supported public sources (Remotive and Remote OK).
-- Filters for roles advertised as worldwide or work-from-anywhere remote, where this can be established.
+- Retrieves listings from documented public feeds. Remote OK is enabled by default; Remotive is an optional adapter disabled by default pending confirmation of the exact use under its API guidance and broader Terms of Service.
+- Filters for remote roles that explicitly include Finland or are worldwide; EU/EEA/Europe-wide roles can be included as candidates for manual eligibility checks. Generic remote labels without country evidence are excluded.
 - Compares job descriptions with a configurable local skills profile.
 - Shows a heuristic match score, matched and missing skills, and experience signals.
 - Stores discovered listings in a local SQLite database.
 - Supports CSV export and optional email digests.
 - Includes a Python API and optional TypeScript dashboard.
-- Provides a simplified client-side [browser demo](https://marikamatala.github.io/remote-job-fit/). The demo does not run the Python backend or fetch live listings.
+- Provides a client-side [browser demo](https://marikamatala.github.io/remote-job-fit/) with a bilingual role explorer, skill-overlap indicators, remote-location checks and a directory of original job-search sources. The public demo does not run the Python backend or fetch, cache or reproduce live listings.
 
 A match score is a text-based estimate, not a hiring probability or a decision about eligibility. Always verify location, experience, language and other requirements in the original job advert.
 
@@ -61,15 +61,16 @@ pytest
 
 To use the dashboard, install its dependencies in `web/` with `npm install`. Start the API from the repository root using `uvicorn remotefit.api:app --host 127.0.0.1 --port 8000`, then run `npm run dev` from `web/`.
 
-See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
+See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, [Bilingual Job-title Taxonomy](config/job_titles.yaml) for Finnish and English role names, [Job-source Permissions](docs/JOB-SOURCE-PERMISSIONS.md) for reviewed provider rules, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
 
 ## Privacy and limitations
 
 - Personal profile and source overrides belong in local, ignored configuration files.
-- Job-source availability, API behaviour and terms may change.
+- Job-source availability, API behaviour and terms may change. Automated collection is limited to documented public feeds with explicit provider guidance; other job sites are offered as manual-search destinations only.
+- The bilingual job-title taxonomy is a search aid, not a qualification assessment. A role title being included does not mean the user's profile meets its requirements.
 - Matching and experience extraction are heuristic and can misinterpret advert wording.
 - The tool does not verify qualifications, legal work eligibility, salary suitability or hiring outcomes.
-- The public browser demo uses illustrative client-side examples only.
+- The public browser demo uses illustrative client-side examples and role-search vocabulary only; its source directory opens provider websites for manual searches and does not scrape them.
 
 ## Development
 

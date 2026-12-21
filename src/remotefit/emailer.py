@@ -16,6 +16,13 @@ from email.message import EmailMessage
 
 # FUNCTION SECTION START: send_digest.
 def send_digest(settings, jobs):
+    # Remotive's general terms prohibit forwarding its job listings to third
+    # parties. The recipient cannot be reliably verified here, so fail closed.
+    if any(job.get("source") == "Remotive" for job in jobs):
+        raise RuntimeError(
+            "Remotive listings are excluded from email digests. "
+            "Use the original Remotive listing page instead."
+        )
     required = ("host", "username", "password", "from", "to")
     missing = [key for key in required if not settings.get(key)]
     if missing:
@@ -27,10 +34,15 @@ def send_digest(settings, jobs):
     message["From"] = settings["from"]
     message["To"] = settings["to"]
     lines = []
+    source_homepages = {
+        "Remotive": "https://remotive.com/",
+        "Remote OK": "https://remoteok.com/",
+    }
     for job in jobs:
         lines.extend([
             f"{job.get('title', 'Untitled')} — {job.get('company', 'Unknown company')}",
             f"Source: {job.get('source') or 'Unknown source'}",
+            f"Source website: {source_homepages.get(job.get('source'), 'Not supplied')}",
             f"Match score: {job.get('analysis', {}).get('score', 'N/A')}/10",
             f"Published: {job.get('published_at') or 'Not provided'}",
             f"Deadline: {job.get('deadline') or 'Not provided'}",
