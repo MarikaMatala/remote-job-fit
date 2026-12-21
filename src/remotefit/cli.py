@@ -84,9 +84,10 @@ def export_jobs(settings, output):
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     with open(output, "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["source", "title", "company", "location", "score", "published_at", "deadline", "first_seen_at", "url"])
+        writer.writerow(["source", "source_website", "title", "company", "location", "score", "published_at", "deadline", "first_seen_at", "url"])
+        source_homepages = {"Remotive": "https://remotive.com/", "Remote OK": "https://remoteok.com/"}
         for row in rows:
-            writer.writerow([row["source"], row["title"], row["company"], row["location"], row["score"], row["published_at"], row["deadline"], row["first_seen_at"], row["url"]])
+            writer.writerow([row["source"], source_homepages.get(row["source"], ""), row["title"], row["company"], row["location"], row["score"], row["published_at"], row["deadline"], row["first_seen_at"], row["url"]])
     print(f"Exported {len(rows)} jobs to {output}")
 
 
