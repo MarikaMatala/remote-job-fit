@@ -79,6 +79,7 @@ function renderJobs(jobs: Job[]): void {
     const matched = (job.analysis?.matched_skills ?? [])
       .map((item) => escapeHtml(item.skill)).join(", ");
     const score = job.score === null ? "N/A" : `${Number(job.score).toFixed(1)}/10`;
+    const sourceHome = job.source === "Remotive" ? "https://remotive.com/" : job.source === "Remote OK" ? "https://remoteok.com/" : "";
     const eligibility = job.analysis?.remote_eligibility;
     const eligibilityLabels: Record<string, string> = {
       finland: "Finland explicitly listed",
@@ -98,7 +99,7 @@ function renderJobs(jobs: Job[]): void {
             <span class="score">${score}</span>
           </div>
           <p class="company">${escapeHtml(job.company || "Company not listed")}</p>
-          <p class="source">Source: ${escapeHtml(job.source || "Unknown source")}</p>
+          <p class="source">Source: ${sourceHome ? `<a href="${escapeHtml(safeExternalUrl(sourceHome))}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.source)}</a>` : escapeHtml(job.source || "Unknown source")}</p>
           <p class="location">${escapeHtml(job.location || "Location not specified")}</p>
           <p class="eligibility ${escapeHtml(eligibilityStatus)}"><strong>${escapeHtml(eligibilityLabel)}</strong><br>${escapeHtml(eligibilityMessage)}</p>
           <p class="matched">${matched ? `Matched skills: ${matched}` : "No matching skills recorded"}</p>
