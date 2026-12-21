@@ -8,7 +8,7 @@ Remote Job Fit explores public job listings and compares their requirements with
 
 ## Features
 
-- Retrieves listings from supported public sources (Remotive and Remote OK).
+- Retrieves listings from documented public feeds. Remote OK is enabled by default; Remotive is an optional adapter disabled by default pending confirmation of the exact use under its API guidance and broader Terms of Service.
 - Filters for roles advertised as worldwide or work-from-anywhere remote, where this can be established.
 - Compares job descriptions with a configurable local skills profile.
 - Shows a heuristic match score, matched and missing skills, and experience signals.
