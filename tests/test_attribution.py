@@ -37,6 +37,7 @@ def test_cli_list_and_csv_include_source_and_original_url(tmp_path, capsys):
     show_list(settings)
     output = capsys.readouterr().out
     assert "Source: Remote OK" in output
+    assert "https://remoteok.com/" in output
     assert "https://remoteok.com/remote-jobs/example-1" in output
 
     target = tmp_path / "exports" / "jobs.csv"
@@ -44,6 +45,7 @@ def test_cli_list_and_csv_include_source_and_original_url(tmp_path, capsys):
     with target.open(encoding="utf-8", newline="") as handle:
         row = next(csv.DictReader(handle))
     assert row["source"] == "Remote OK"
+    assert row["source_website"] == "https://remoteok.com/"
     assert row["url"] == "https://remoteok.com/remote-jobs/example-1"
 
 
@@ -85,6 +87,7 @@ def test_email_digest_includes_source_and_original_listing(monkeypatch):
     assert "saved matching listings" in message["Subject"]
     body = message.get_content()
     assert "Source: Remote OK" in body
+    assert "Source website: https://remoteok.com/" in body
     assert "https://remoteok.com/remote-jobs/example-1" in body
 
 # FUNCTION SECTION END: test_email_digest_includes_source_and_original_listing. The next section starts at the next function or class.
