@@ -1,0 +1,61 @@
+name: Demo quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser and validation tools
+        run: npm install --no-save --no-package-lock playwright @axe-core/playwright html-validate linkinator
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Validate browser demo HTML
+        run: npx html-validate docs/index.html
+
+      - name: Check browser demo JavaScript syntax and regression tests
+        run: |
+          node --check docs/demo.js
+          node --test docs/demo.test.js
+
+      - name: Run browser interaction and accessibility checks
+        env:
+          BASE_URL: http://127.0.0.1:4173/docs/
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/site.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent "$BASE_URL" >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser-check.cjs
+
+      - name: Check local demo links
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/site.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/docs/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npx linkinator http://127.0.0.1:4173/docs/ --recurse --skip "https?://|mailto:" --timeout 10000
