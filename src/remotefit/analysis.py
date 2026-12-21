@@ -120,7 +120,7 @@ _NON_FINLAND_ONLY_PATTERNS = (
 )
 
 
-def classify_finland_remote_eligibility(job):
+def classify_finland_remote_eligibility(job, reject_restrictions=None):
     """Classify remote-location evidence for an applicant based in Finland.
 
     This is deliberately conservative. EU/EEA and Europe-wide listings are
@@ -140,7 +140,14 @@ def classify_finland_remote_eligibility(job):
     ))
     all_text = " ".join((structured, description)).casefold()
 
-    if any(re.search(pattern, all_text, re.IGNORECASE) for pattern in _NON_FINLAND_ONLY_PATTERNS):
+    custom_restrictions = [
+        str(phrase).strip().casefold()
+        for phrase in (reject_restrictions or [])
+        if str(phrase).strip()
+    ]
+    if any(phrase in all_text for phrase in custom_restrictions) or any(
+        re.search(pattern, all_text, re.IGNORECASE) for pattern in _NON_FINLAND_ONLY_PATTERNS
+    ):
         status = "restricted"
         fi = "Ilmoituksessa on Suomeen sopimaton maantieteellinen rajoitus."
         en = "The advert contains a geographic restriction that excludes Finland."
@@ -189,9 +196,9 @@ def classify_finland_remote_eligibility(job):
     }
 
 
-def is_finland_remote_candidate(job, include_eu_eea=True):
+def is_finland_remote_candidate(job, include_eu_eea=True, reject_restrictions=None):
     """Keep Finland-explicit, worldwide and optionally EU/EEA roles for review."""
-    status = classify_finland_remote_eligibility(job)["status"]
+    status = classify_finland_remote_eligibility(job, reject_restrictions)["status"]
     allowed = {"finland", "worldwide"}
     if include_eu_eea:
         allowed.add("eu_eea_check")
@@ -348,7 +355,7 @@ def analyze_experience_requirements(job):
 # Compares the user's skills profile with a job listing and calculates a transparent, rule-based match score.
 # FUNCTION SECTION END: analyze_experience_requirements. The next section starts at the next function or class.
 # SECTION 6 START: final profile-to-vacancy matching and transparent score calculation.
-def score_job(profile, job):
+def score_job(profile, job, reject_restrictions=None):
     """Return a 0–10 weighted skill-match score and auditable evidence.
 
     Skill levels are self-ratings from 1 (basic) to 5 (advanced). A level
@@ -468,7 +475,7 @@ def score_job(profile, job):
         "missing_skills": missing,
         "requirement_summary": requirement_summary,
         "score_type": "weighted_keyword_match_not_hiring_probability",
-        "experience_requirements": analyze_experience_requirements(job),\n        "remote_eligibility": classify_finland_remote_eligibility(job),
+        "experience_requirements": analyze_experience_requirements(job),\n        "remote_eligibility": classify_finland_remote_eligibility(job, reject_restrictions),
         "scoring_notes": [
             "Required, preferred and optional wording is inferred from nearby advert text.",
             "Skill level is penalized only when an explicit proficiency cue is found nearby.",
