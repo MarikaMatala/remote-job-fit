@@ -16,7 +16,7 @@ import argparse
 import csv
 from pathlib import Path
 
-from .analysis import is_worldwide_remote, score_job
+from .analysis import is_finland_remote_candidate, score_job
 from .config import load_settings
 from .db import (
     connect, list_jobs, list_unsent_jobs, mark_jobs_sent,
@@ -36,7 +36,7 @@ def scan(settings):
     )
     accepted = []
     for job in jobs:
-        if not is_worldwide_remote(job, settings["filters"].get("reject_restrictions", [])):
+        if not is_finland_remote_candidate(job, include_eu_eea=settings["filters"].get("include_eu_eea_for_manual_check", True)):
             continue
         job["analysis"] = score_job(settings["profile"], job)
         accepted.append(job)
@@ -48,7 +48,7 @@ def scan(settings):
     for source, notice in notices:
         print(f"{source} API notice (last_updated: {notice.get('last_updated', 'not supplied')}):")
         print(notice["legal"])
-    print(f"Fetched {len(jobs)} listings; {len(accepted)} passed the worldwide-remote filter.")
+    print(f"Fetched {len(jobs)} listings; {len(accepted)} passed the Finland remote eligibility filter (EU/EEA roles flagged for verification).")
     print(f"Saved {inserted} new listings. Existing listings are not duplicated.")
     for error in errors:
         print(f"Source warning: {error}")
