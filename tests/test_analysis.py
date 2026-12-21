@@ -3,7 +3,10 @@
 # Structure: test setup and helper functions first, followed by individual test cases.
 # Jokainen testifunktio on oma tarkistuskokonaisuutensa.
 
-from remotefit.analysis import (\n    analyze_experience_requirements, applicant_baseline, classify_finland_remote_eligibility,\n    is_finland_remote_candidate, is_worldwide_remote, score_job,\n)
+from remotefit.analysis import (
+    analyze_experience_requirements, applicant_baseline, classify_finland_remote_eligibility,
+    is_finland_remote_candidate, is_worldwide_remote, score_job,
+)
 
 
 # TEST SECTION START: test_worldwide_requires_explicit_structured_eligibility_signal.
