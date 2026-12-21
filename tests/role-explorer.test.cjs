@@ -96,8 +96,8 @@ test("role cards switch to English when the page language changes", () => {
 test("public demo source files contain real line breaks, not visible escape text", () => {
   const html = fs.readFileSync("docs/index.html", "utf8");
   const css = fs.readFileSync("docs/role-explorer.css", "utf8");
-  assert.doesNotMatch(html, /\\\\n/);
-  assert.doesNotMatch(css, /\\\\n/);
+  assert.doesNotMatch(html, /\\n/);
+  assert.doesNotMatch(css, /\\n/);
   assert.match(html, /<a href="#role-explorer"/);
   assert.match(html, /<section class="role-explorer" id="role-explorer">/);
   assert.match(html, /<section class="source-directory" id="sources">/);
