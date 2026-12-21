@@ -173,14 +173,14 @@ excluded_keywords:
 ```yaml
 sources:
   remotive:
-    enabled: true
+    enabled: false
     url: "https://remotive.com/api/remote-jobs"
   remoteok:
-    enabled: false
+    enabled: true
     url: "https://remoteok.com/api"
 ```
 
-Set `enabled` to `true` to request listings or `false` to skip that source. The current version has adapters for `remotive` and `remoteok`. The source key must match an adapter in `src/remotefit/sources.py`.
+Set `enabled` to `true` to request listings or `false` to skip that source. The current version has adapters for `remotive` and `remoteok`. Remote OK is enabled by default; Remotive is disabled by default until you confirm that the exact use is covered by its API guidance and broader Terms of Service. The source key must match an adapter in `src/remotefit/sources.py`.
 
 ### Remote work eligibility from Finland
 
