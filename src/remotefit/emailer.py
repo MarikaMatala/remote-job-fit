@@ -27,10 +27,15 @@ def send_digest(settings, jobs):
     message["From"] = settings["from"]
     message["To"] = settings["to"]
     lines = []
+    source_homepages = {
+        "Remotive": "https://remotive.com/",
+        "Remote OK": "https://remoteok.com/",
+    }
     for job in jobs:
         lines.extend([
             f"{job.get('title', 'Untitled')} — {job.get('company', 'Unknown company')}",
             f"Source: {job.get('source') or 'Unknown source'}",
+            f"Source website: {source_homepages.get(job.get('source'), 'Not supplied')}",
             f"Match score: {job.get('analysis', {}).get('score', 'N/A')}/10",
             f"Published: {job.get('published_at') or 'Not provided'}",
             f"Deadline: {job.get('deadline') or 'Not provided'}",
