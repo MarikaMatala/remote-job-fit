@@ -128,7 +128,7 @@ def digest(settings):
 # FUNCTION SECTION START: main.
 # FUNCTION SECTION END: digest. The next section starts at the next function or class.
 def main():
-    parser = argparse.ArgumentParser(prog="remotefit", description="Discover and analyse worldwide-remote jobs.")
+    parser = argparse.ArgumentParser(prog="remotefit", description="Discover and analyse remote jobs that may be available from Finland.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("scan", help="Fetch and analyse current public listings.")
     subparsers.add_parser("list", help="List saved job listings.")
