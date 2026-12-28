@@ -4,7 +4,7 @@
 
 Remote Job Fit explores public job listings and compares their requirements with a skills profile stored locally on the user's computer. It includes a Python CLI and API, a local SQLite database, a TypeScript dashboard and a simplified public browser demo.
 
-> **Status:** Work in progress / experimental MVP. Not a recruitment product or a production-hosted service.
+> **Prototype:** An experimental job-discovery tool, not a recruitment product or a production-hosted service.
 
 ## Features
 
