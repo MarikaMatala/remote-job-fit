@@ -61,7 +61,7 @@ pytest
 
 To use the dashboard, install its dependencies in `web/` with `npm install`. Start the API from the repository root using `uvicorn remotefit.api:app --host 127.0.0.1 --port 8000`, then run `npm run dev` from `web/`.
 
-See [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, [Bilingual Job-title Taxonomy](config/job_titles.yaml) for Finnish and English role names, [Job-source Permissions](docs/JOB-SOURCE-PERMISSIONS.md) for reviewed provider rules, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
+See the [project roadmap](ROADMAP.md) for implemented milestones, design rationale and potential future directions. Also see the [Configuration Guide](docs/CONFIGURATION.md) for profile and source settings, [Bilingual Job-title Taxonomy](config/job_titles.yaml) for Finnish and English role names, [Job-source Permissions](docs/JOB-SOURCE-PERMISSIONS.md) for reviewed provider rules, and [Quality Assurance Checklist](docs/QUALITY-CHECKLIST.md) for testing and safe data handling.
 
 ## Privacy and limitations
 
