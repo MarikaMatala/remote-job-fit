@@ -5,6 +5,7 @@
 
 from fastapi.testclient import TestClient
 
+from remotefit import api
 from remotefit.api import app
 
 
