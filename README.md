@@ -6,6 +6,11 @@ Remote Job Fit explores public job listings and compares their requirements with
 
 > **Prototype:** An experimental job-discovery tool, not a recruitment product or a production-hosted service.
 
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a Mermaid architecture diagram, component map and data-flow notes.
+
 ## Features
 
 - Retrieves listings from documented public feeds. Remote OK is enabled by default; Remotive is an optional adapter disabled by default pending confirmation of the exact use under its API guidance and broader Terms of Service.
