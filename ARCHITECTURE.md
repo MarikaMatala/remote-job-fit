@@ -16,7 +16,25 @@ flowchart TD
   Store --> Digest["Optional email digest"]
   Taxonomy["Finnish / English job-title taxonomy"] --> Match
   Demo["Static browser demo<br/>illustrative client-side data"] -.-> Manual["Original job-source links"]
+  click Adapters "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Normalize "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Match "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Profile "https://github.com/MarikaMatala/remote-job-fit/blob/main/config/profile.example.yaml" "Open config/profile.example.yaml" _blank
+  click Store "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click CLI "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click API "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Dashboard "https://github.com/MarikaMatala/remote-job-fit/tree/main/web/src/" "Open web/src/" _blank
+  click Export "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Digest "https://github.com/MarikaMatala/remote-job-fit/tree/main/src/remotefit/" "Open src/remotefit/" _blank
+  click Taxonomy "https://github.com/MarikaMatala/remote-job-fit/blob/main/config/job_titles.yaml" "Open config/job_titles.yaml" _blank
+  click Demo "https://github.com/MarikaMatala/MarikaMatala.github.io/blob/main/remote-job-fit-demo.html" "Open https://github.com/MarikaMatala/MarikaMatala.github.io/blob/main/remote-job-fit-demo.html" _blank
+  click Manual "https://github.com/MarikaMatala/remote-job-fit/blob/main/docs/JOB-SOURCE-PERMISSIONS.md" "Open docs/JOB-SOURCE-PERMISSIONS.md" _blank
+  click Sources "https://github.com/MarikaMatala/remote-job-fit/blob/main/docs/JOB-SOURCE-PERMISSIONS.md" "Open docs/JOB-SOURCE-PERMISSIONS.md" _blank
 ```
+
+## Interactive diagram
+
+Select a diagram node to open its corresponding source file, folder or project page in GitHub. Links open in a new tab.
 
 ## Component map
 
