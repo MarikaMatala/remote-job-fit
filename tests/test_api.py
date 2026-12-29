@@ -5,6 +5,7 @@
 
 from fastapi.testclient import TestClient
 
+from remotefit import api
 from remotefit.api import app
 
 
@@ -44,3 +45,50 @@ def test_api_rejects_non_local_host_header():
     assert response.json()["detail"] == "This API is for local development only."
 
 # FUNCTION SECTION END: test_api_rejects_non_local_host_header. The next section starts at the next function or class.
+
+
+# TEST SECTION START: test_jobs_endpoint_decodes_json_and_hides_full_descriptions.
+def test_jobs_endpoint_decodes_json_and_hides_full_descriptions(monkeypatch):
+    class Connection:
+        closed = False
+
+        def close(self):
+            self.closed = True
+
+    connection = Connection()
+    monkeypatch.setattr(api, "load_settings", lambda: {"database_path": ":memory:"})
+    monkeypatch.setattr(api, "connect", lambda _path: connection)
+    monkeypatch.setattr(api, "list_jobs", lambda _connection, limit: [{
+        "id": 7,
+        "title": "Junior developer",
+        "description": "A long source description that should stay out of list responses.",
+        "tags_json": '["Python", "TypeScript"]',
+        "analysis_json": '{"score": 8, "matched_skills": ["Python"]}',
+    }])
+
+    response = TestClient(api.app).get(
+        "/api/jobs?limit=25",
+        headers={"Host": "127.0.0.1"},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "jobs": [{
+            "id": 7,
+            "title": "Junior developer",
+            "tags": ["Python", "TypeScript"],
+            "analysis": {"score": 8, "matched_skills": ["Python"]},
+        }],
+        "count": 1,
+    }
+    assert connection.closed is True
+
+
+# TEST SECTION START: test_jobs_endpoint_rejects_out_of_range_limit.
+def test_jobs_endpoint_rejects_out_of_range_limit():
+    client = TestClient(api.app)
+    response = client.get(
+        "/api/jobs?limit=0",
+        headers={"Host": "127.0.0.1"},
+    )
+    assert response.status_code == 422
